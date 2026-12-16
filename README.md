@@ -2,7 +2,7 @@
 
 An illustrated look inside Dynamix's Earthsiege 2: animated HERC models, compiled mission scenery, cockpit artwork, original software rendering and the discoveries behind a C++ reconstruction.
 
-[Visit the site](https://lost-engines.github.io/earthsiege2-excavated/) · [Read the investigation](https://lost-engines.github.io/earthsiege2-excavated/story/)
+[Visit the site](https://lost-engines.github.io/earthsiege2-excavated/) · [Read the investigation](https://lost-engines.github.io/earthsiege2-excavated/story/) · [Open the original manual](https://lost-engines.github.io/earthsiege2-excavated/manual/)
 
 Part of the [Lost Engines Project](https://lostengines.com/), following [Earthsiege Exhumed](https://lost-engines.github.io/earthsiege-exhumed/), [Darker Discovered](https://lost-engines.github.io/darker-discovered/) and [TFX Traced](https://lost-engines.github.io/tfx-traced/).
 

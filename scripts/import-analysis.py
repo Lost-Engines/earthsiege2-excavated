@@ -87,5 +87,6 @@ put('research/es1-overlap.json',read('analysis/resources/es1-overlap.json'))
 # Small, current summary for the public article. Full traces stay in research.
 verification=load('verification/cpp-broader-verification.json')
 put('research/coverage.json',json.dumps({'reference':'Win95 v1.1, English','mission_snapshots':verification['corpus']['snapshots'],'exact_cockpit_frames':verification['corpus']['exact_frames'],'cpp_tests':verification['tests'],'source':'analysis/verification/cpp-broader-verification.json'},indent=2)+'\n')
+put('manual/index.html',read('literature/cd_v1_1_1997_09-english-caf75b0829.html'))
 put('data-provenance.json',json.dumps({'source_workspace':'earthsiege2-reverse','files':list(records.values()),'note':'Public templates and mission-choice labels are adapted. Recovered geometry, animation, palette and raster algorithms are copied unchanged.'},indent=2)+'\n')
 print(f'Imported {len(records)} source files; {len(models)} model libraries and {len(missions["missions"])} missions.')

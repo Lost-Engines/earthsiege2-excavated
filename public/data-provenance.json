@@ -6010,6 +6010,11 @@
       "source": "analysis/verification/cpp-broader-verification.json",
       "bytes": 3089,
       "sha256": "e4bf4972db668f12d1d7f0f6ea2335d950d494c5fd266500479fc96dbe3e3c87"
+    },
+    {
+      "source": "literature/cd_v1_1_1997_09-english-caf75b0829.html",
+      "bytes": 5203057,
+      "sha256": "17601ae7875c7191ce31675c276d2b26e9c9e70a70702279aad40d6c450041e5"
     }
   ],
   "note": "Public templates and mission-choice labels are adapted. Recovered geometry, animation, palette and raster algorithms are copied unchanged."

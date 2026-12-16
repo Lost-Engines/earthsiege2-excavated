@@ -14,6 +14,8 @@ The importer copies model and animation data, relevant bitmap banks and palettes
 
 Recovered mathematics and geometry stay unchanged. Public labels and markup are adapted in the importer; keyboard access, URL navigation and laptop panning live in `src/viewers.js`. `data-provenance.json` records each analysis input's hash. Research notes have rendered pages and Markdown downloads. Links between published notes and viewers are resolved; references to other capture files remain text. The raw downloads retain their original workspace-relative links.
 
+The manual comes from the English Win95 v1.1 CD's `ENGLISH/ES2GUIDE.HLP`. The importer copies its self-contained HTML export from `literature/` into `public/manual/`. The build adds a viewport and a return link in the toolbar. Keep the inline script unchanged so it matches the export's Content Security Policy hash.
+
 ## Illustrations
 
 `python3 scripts/prepare-images.py` uses Pillow and the retained original framebuffer captures in the sibling workspace. It converts palette indices to RGB without rescaling. `npm run capture` runs Playwright against the public viewers and saves their canvases for the article. Both scripts record provenance. Run `python3 scripts/social-card.py` to make the social card from the original capture. It uses the system DejaVu fonts.

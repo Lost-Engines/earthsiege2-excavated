@@ -76,6 +76,8 @@ Every world file names `clouds2`. That sounds promising until you follow the loa
 
 The [cockpit gallery](../cockpits/) shows another economical use of the palette. Each chassis inserts its own colour scheme into a reserved range of the world palette. There are separate low- and high-resolution bitmaps, and a mixed mode that doubles the low-resolution art. The left and right glances share one image, mirrored for the left side.
 
+The CD also came with a Windows Help file, `ES2GUIDE.HLP`. We converted the [original manual](../manual/) to HTML. Try clicking on the instruments in the [head-up display diagram](../manual/#t27) to see how Dynamix explained them to new pilots.
+
 ## Checking the reconstruction
 
 Once the data and its consumers were understood, we built a C++26 implementation. Small harnesses execute original routines with explicit inputs and compare the results: transforms, clipping, texture mapping, weapon decisions, movement, damage and campaign rules. Full-process tests run the original game under Wine and capture its state as a mission advances.

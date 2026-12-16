@@ -7,6 +7,21 @@ page.on('pageerror',e=>failures.push(e.stack||e.message));page.on('response',r=>
 const ready=async fn=>page.waitForFunction(fn,{},{timeout:45000});const go=async route=>{await page.goto(url+route);};
 const check=async(label,fn)=>{await fn();checks++;console.log('OK '+label)};
 try{
+ await check('manual contents, index, diagram hotspots and return link',async()=>{
+  await go('');
+  await page.getByRole('link',{name:'Manual',exact:true}).click();
+  await page.waitForSelector('#main[data-shown="t0"] img');
+  await page.locator('#main img').first().evaluate(img=>img.decode());
+  await page.locator('#bar [data-go="index"]').click();
+  await page.locator('#main .index [data-go="t48"]').first().click();
+  await page.waitForSelector('#main[data-shown="t48"]');
+  await go('manual/#t27');
+  await page.locator('#main [data-go="p87"]').first().click();
+  await page.waitForSelector('#popup:not([hidden])');
+  await page.keyboard.press('Escape');
+  await page.getByRole('link',{name:'Excavated'}).click();
+  await page.waitForURL(url);
+ });
  await check('model geometry, textures and walk playback',async()=>{await go('models/');await ready(()=>typeof geometry!=='undefined'&&geometry?.faces>0&&resource?.key==='dts/outlaw.dts');assert(await page.evaluate(()=>geometry.textured>0));await page.selectOption('#sequence','1');await page.click('#play');await ready(()=>Number(document.getElementById('frame').value)>0);await page.click('#play');assert(await page.evaluate(()=>geometry.points.every(p=>p.every(Number.isFinite))));});
  await check('model tour, damage cells and equipment changes',async()=>{await page.getByRole('link',{name:'Colossus',exact:true}).click();await ready(()=>resource.key==='dts/colossus.dts'&&geometry.faces>0);await page.selectOption('#loadout','bare');const bare=await page.evaluate(()=>geometry.faces);await page.selectOption('#loadout','default');assert(await page.evaluate(()=>geometry.faces)>=bare);await page.selectOption('#group','Buildings');await ready(()=>document.querySelectorAll('#rows tr').length>5);assert(await page.locator('#rows .thumb').count()>10);});
  await check('opening mission, focus and camera-preserving time switch',async()=>{await go('missions/');await ready(()=>typeof geometry!=='undefined'&&geometry?.faces>0&&current.name==='C1_01');const centre=await page.evaluate(()=>{focusGroup(3);return camera.centre.slice()});await page.selectOption('#time','1');await ready(()=>worldIndex===1&&renderer.pal.key==='dpl/world1.dpl');assert.deepEqual(await page.evaluate(()=>camera.centre),centre);await page.click('#overview');assert(await page.evaluate(()=>camera.radius===camera.extent));});
@@ -15,7 +30,7 @@ try{
  await check('sky resolution, roll and texture fade',async()=>{await go('environment/');await ready(()=>typeof textureFrames!=='undefined'&&textureFrames.length>0);const initial=await page.locator('#sky').evaluate(c=>c.toDataURL());await page.selectOption('#resolution','1');await page.locator('#resolution').dispatchEvent('input');await page.locator('#roll').fill('23');await page.locator('#roll').dispatchEvent('input');assert.equal(await page.locator('#sky').evaluate(c=>c.width),640);assert.notEqual(await page.locator('#sky').evaluate(c=>c.toDataURL()),initial);await page.locator('#distance').fill('100');await page.locator('#distance').dispatchEvent('input');assert.match(await page.locator('#fog-info').textContent(),/12 \/ 12/);});
  await check('original-frame gallery filter and deep link',async()=>{await go('rendering/#w8-p3');await ready(()=>document.querySelector('#frame').complete&&document.querySelector('#frame').naturalWidth>0);await page.getByRole('link',{name:'Ice',exact:true}).click();await ready(()=>document.querySelector('#frame').src.includes('w6-p3'));await page.selectOption('#world','8');assert.equal(await page.locator('#frames tr').count(),6);await page.selectOption('#resolution','640');assert.equal(await page.locator('#frames tr').count(),2);});
  await check('recorded inputs and starting-scene link',async()=>{await go('replays/');await ready(()=>typeof frames!=='undefined'&&frames.length===1499);await page.locator('#tapes tr').nth(2).click();await ready(()=>frames.length===3660);await page.locator('#frame').fill('2000');await page.locator('#frame').dispatchEvent('input');assert.match(await page.locator('#position').textContent(),/2000/);assert.match(await page.locator('#scene').getAttribute('href'),/tape=demo3#C5_02/);});
- for(const width of [1440,1024,768,390])for(const route of ['', 'story/','models/','missions/','cockpits/','environment/','rendering/','replays/','research/','research/earthsiege1-overlap/','research/executables-and-controls/','research/environment-and-rendering/']){
+ for(const width of [1440,1024,768,390])for(const route of ['', 'story/','manual/','models/','missions/','cockpits/','environment/','rendering/','replays/','research/','research/earthsiege1-overlap/','research/executables-and-controls/','research/environment-and-rendering/']){
   await page.setViewportSize({width,height:960});await go(route);if(['models/','missions/'].includes(route))await ready(()=>typeof geometry!=='undefined'&&geometry?.faces>0);await page.waitForTimeout(200);const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);assert(!overflow,`${route} overflows at ${width}`);
   if(width===390&&route===''){await page.getByRole('button',{name:'Menu',exact:true}).click();assert(await page.getByRole('link',{name:'The investigation',exact:true}).isVisible());await page.keyboard.press('Escape');assert.equal(await page.getByRole('button',{name:'Menu'}).getAttribute('aria-expanded'),'false');await page.screenshot({path:path.join(root,'.test-output/home-mobile.png'),fullPage:true});}
   if(width===1440&&route===''){await page.locator('img').evaluateAll(async imgs=>{for(const i of imgs){i.loading='eager';await i.decode()}})}
